@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Friends | Connectly{% endblock %}
+
+{% block content %}
+
+<div class="friends-page">
+
+    <div class="friends-heading">
+        <h1>My Friends 💜</h1>
+        <p>People you follow on Connectly.</p>
+    </div>
+
+    <div class="friends-grid">
+
+        {% for friend in friends %}
+            <div class="friend-card">
+
+                <div class="friend-avatar">
+                    {% if friend.following.profile.profile_picture %}
+                        <img src="{{ friend.following.profile.profile_picture.url }}" alt="{{ friend.following.username }}">
+                    {% else %}
+                        {{ friend.following.username|first|upper }}
+                    {% endif %}
+                </div>
+
+                <h3>{{ friend.following.profile.full_name|default:friend.following.username }}</h3>
+                <p>@{{ friend.following.username }}</p>
+
+                <a href="{% url 'user_profile' friend.following.id %}" class="friend-profile-btn">
+                    View Profile
+                </a>
+
+            </div>
+        {% empty %}
+            <div class="friends-empty">
+                <h2>No friends yet 💫</h2>
+                <p>Follow people to see them here.</p>
+                <a href="{% url 'search_users' %}" class="friend-profile-btn">
+                    Discover People
+                </a>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

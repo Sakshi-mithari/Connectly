@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Search Users | Connectly{% endblock %}
+
+{% block content %}
+
+<div class="search-page">
+
+    <div class="search-heading">
+        <h1>Discover People ✨</h1>
+        <p>Find new people and make connections.</p>
+    </div>
+
+    <form method="GET" action="{% url 'search_users' %}" class="search-form">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by username..."
+            value="{{ query }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="search-results">
+        {% if query %}
+            <h2>Search Results</h2>
+
+            {% for user in users %}
+                <div class="search-user-card">
+                    <div class="search-user-info">
+                        <div class="search-avatar">
+                            {{ user.username|first|upper }}
+                        </div>
+
+                        <div>
+                            <h3>{{ user.username }}</h3>
+                            <p>Connect with this person</p>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'user_profile' user.id %}">
+                        View Profile
+                    </a>
+                </div>
+            {% empty %}
+                <p>No users found.</p>
+            {% endfor %}
+
+        {% else %}
+            <p>Search for people to discover new connections.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

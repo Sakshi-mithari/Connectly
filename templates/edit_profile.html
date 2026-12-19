@@ -1,0 +1,86 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile | Connectly{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+    <div class="profile-cover">
+        <div class="profile-cover-content">
+            <span>YOUR CONNECTLY SPACE</span>
+            <h1>Edit your profile</h1>
+            <p>Make your profile truly yours.</p>
+        </div>
+    </div>
+
+    <div class="profile-main">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="edit-profile-form">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input
+                        type="text"
+                        name="full_name"
+                        value="{{ profile.full_name }}"
+                        placeholder="Enter your full name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ request.user.email }}"
+                        placeholder="Enter your email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>About You</label>
+                    <textarea
+                        name="bio"
+                        rows="4"
+                        placeholder="Write something about yourself..."
+                    >{{ profile.bio }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Profile Picture</label>
+                    {% if profile.profile_picture %}
+                        <img src="{{ profile.profile_picture.url }}"
+                             alt="Current profile picture"
+                             width="100">
+                    {% endif %}
+                    <input
+                        type="file"
+                        name="profile_picture"
+                        accept="image/*"
+                    >
+                </div>
+
+                <div class="edit-profile-actions">
+                    <button type="submit" class="edit-profile-btn">
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'profile' %}" class="cancel-profile-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

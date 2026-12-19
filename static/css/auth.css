@@ -1,0 +1,250 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: #f1f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    color: #172b4d;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(28, 49, 85, 0.12);
+}
+
+/* LEFT ILLUSTRATION PANEL */
+
+.auth-left {
+    background: #eaf6fc;
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-left .logo {
+    position: absolute;
+    top: 35px;
+    left: 40px;
+    font-size: 27px;
+    font-weight: 800;
+    color: #1260db;
+    letter-spacing: -1px;
+}
+
+.auth-left h1 {
+    font-size: 35px;
+    line-height: 1.3;
+    text-align: center;
+    color: #17365e;
+    margin-bottom: 18px;
+    max-width: 420px;
+}
+
+.auth-left p {
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+    color: #71839b;
+    max-width: 380px;
+}
+
+.illustration {
+    width: 100%;
+    max-width: 390px;
+    height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+    position: relative;
+}
+
+.illustration img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* RIGHT FORM PANEL */
+
+.auth-right {
+    padding: 65px 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fff;
+}
+
+.auth-right h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #172b4d;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #8995a7;
+    font-size: 14px;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* FORM */
+
+.auth-form {
+    width: 100%;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 53px;
+    padding: 0 18px;
+    border: 1px solid #e0e6ee;
+    border-radius: 9px;
+    background: #fff;
+    outline: none;
+    font-size: 14px;
+    color: #26364d;
+    transition: 0.25s;
+}
+
+.input-group input:focus {
+    border-color: #1765db;
+    box-shadow: 0 0 0 3px rgba(23, 101, 219, 0.08);
+}
+
+.input-group input::placeholder {
+    color: #9ba7b6;
+}
+
+/* BUTTON */
+
+.auth-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 8px;
+    background: #1260dc;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+    margin-top: 8px;
+}
+
+.auth-btn:hover {
+    background: #084dbb;
+    box-shadow: 0 7px 18px rgba(18, 96, 220, 0.2);
+    transform: translateY(-1px);
+}
+
+/* LINKS */
+
+.auth-link {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 13px;
+    color: #8995a7;
+}
+
+.auth-link a {
+    color: #1260dc;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* MESSAGES */
+
+.auth-message {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #d43d3d;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    body {
+        padding: 20px;
+    }
+
+    .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
+
+    .auth-left {
+        padding: 85px 30px 35px;
+    }
+
+    .auth-left .logo {
+        top: 25px;
+        left: 30px;
+    }
+
+    .auth-left h1 {
+        font-size: 25px;
+    }
+
+    .illustration {
+        height: 190px;
+    }
+
+    .auth-right {
+        padding: 40px 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .auth-right {
+        padding: 35px 22px;
+    }
+
+    .auth-left {
+        padding: 75px 20px 25px;
+    }
+
+    .auth-right h2 {
+        font-size: 25px;
+    }
+}

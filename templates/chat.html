@@ -1,0 +1,121 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Messages | Connectly{% endblock %}
+
+{% block content %}
+
+<div class="chat-page">
+
+    <div class="chat-heading">
+        <h1>Messages 💬</h1>
+        <p>Stay connected with your friends.</p>
+    </div>
+
+    <div class="chat-container">
+
+        <!-- User List -->
+        <div class="chat-users">
+            <h3>People</h3>
+
+            {% for user in users %}
+                <a href="{% url 'chat_with_user' user.id %}"
+                   class="chat-user-item">
+
+                    <div class="chat-user-avatar">
+                        {{ user.username|first|upper }}
+                    </div>
+
+                    <div class="chat-user-info">
+                        <strong>{{ user.username }}</strong>
+
+                        {% if user.unread_count > 0 %}
+                            <span class="chat-unread-badge">
+                                {{ user.unread_count }}
+                            </span>
+                        {% endif %}
+                        <small>Start a conversation</small>
+                    </div>
+
+                </a>
+            {% empty %}
+                <p>No users available.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Conversation -->
+        <div class="chat-conversation">
+
+            {% if selected_user %}
+
+                <div class="chat-conversation-header">
+                    <div class="chat-user-avatar">
+                        {{ selected_user.username|first|upper }}
+                    </div>
+                    <h3>{{ selected_user.username }}</h3>
+                </div>
+
+                <div class="chat-messages">
+
+                    {% for message in messages %}
+
+                        <div class="message-row
+                            {% if message.sender == request.user %}
+                                sent
+                            {% else %}
+                                received
+                            {% endif %}">
+
+                            <div class="message-bubble">
+                                {{ message.content }}
+                                <small>
+                                    {{ message.created_at|date:"h:i A" }}
+                                </small>
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+                        <div class="chat-empty">
+                            <h3>Start your conversation ✨</h3>
+                            <p>Send your first message!</p>
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <form method="POST"
+                      action="{% url 'send_message' selected_user.id %}"
+                      class="chat-message-form">
+
+                    {% csrf_token %}
+
+                    <input type="text"
+                           name="content"
+                           placeholder="Write a message..."
+                           required
+                           autocomplete="off">
+
+                    <button type="submit">
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="chat-empty">
+                    <i class="bi bi-chat-heart"></i>
+                    <h2>Your messages</h2>
+                    <p>Select someone from the list to start chatting.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

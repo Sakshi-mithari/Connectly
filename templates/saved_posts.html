@@ -1,0 +1,96 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Saved Posts | Connectly{% endblock %}
+
+{% block content %}
+
+<section class="saved-page">
+
+    <div class="saved-page-header">
+        <div class="saved-header-icon">
+            <i class="bi bi-bookmark-heart-fill"></i>
+        </div>
+
+        <div>
+            <h1>Saved Posts</h1>
+            <p>Your favorite moments, collected in one place.</p>
+        </div>
+    </div>
+
+    <div class="saved-posts-container">
+
+        {% for post in posts %}
+
+        <article class="saved-post-card">
+
+            <div class="saved-post-top">
+                <div class="saved-author-avatar">
+                    {{ post.author.username|first|upper }}
+                </div>
+
+                <div class="saved-author-info">
+                    <strong>{{ post.author.username }}</strong>
+                    <span>{{ post.created_at|timesince }} ago</span>
+                </div>
+
+                <div class="saved-badge">
+                    <i class="bi bi-bookmark-fill"></i>
+                    Saved
+                </div>
+            </div>
+
+            {% if post.content %}
+            <p class="saved-post-text">{{ post.content }}</p>
+            {% endif %}
+
+            {% if post.image %}
+            <div class="saved-post-image-wrapper">
+                <img src="{{ post.image.url }}" alt="Saved post image">
+            </div>
+            {% endif %}
+
+            <div class="saved-post-footer">
+
+                <div class="saved-post-likes">
+                    <i class="bi bi-heart-fill"></i>
+                    <span>{{ post.total_likes }} likes</span>
+                </div>
+
+                <form method="POST"
+                      action="{% url 'save_post' post.id %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="remove-saved-btn">
+                        <i class="bi bi-bookmark-x"></i>
+                        Remove
+                    </button>
+                </form>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="saved-empty-state">
+            <div class="saved-empty-icon">
+                <i class="bi bi-bookmark-heart"></i>
+            </div>
+
+            <h2>Your collection is empty</h2>
+            <p>Save posts you love and come back to them anytime.</p>
+
+            <a href="{% url 'home' %}" class="saved-discover-btn">
+                <i class="bi bi-compass"></i>
+                Explore Posts
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

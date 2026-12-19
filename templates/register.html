@@ -1,0 +1,79 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Connectly</title>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+
+        <div class="logo">Connectly.</div>
+
+        <h1>Discover a world of connections.</h1>
+
+        <div class="illustration">
+            <img
+                src="{% static 'images/connectly_girl_illustration.png' %}"
+                alt="Connectly girl illustration">
+        </div>
+
+        <p>Share your moments, meet amazing people and create meaningful connections every day.</p>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+
+        <h2>Create your account</h2>
+        <p class="subtitle">Join Connectly and start your journey today.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="auth-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <input type="text" name="username"
+                       placeholder="Choose a username" required>
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email"
+                       placeholder="Email address" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password"
+                       placeholder="Create password" required>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Create Account →
+            </button>
+        </form>
+
+        <div class="auth-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign in</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

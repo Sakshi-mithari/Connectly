@@ -1,0 +1,178 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Connectly{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Main Navigation -->
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <span>connectly<span class="brand-dot">.</span></span>
+        </div>
+
+        <!-- Search -->
+        <a href="{% url 'search_users' %}" class="top-search">
+            <i class="bi bi-search"></i>
+            <span>Search people, posts...</span>
+        </a>
+
+        <!-- Top Actions -->
+        <div class="top-actions">
+
+            <!-- Notifications -->
+            <a href="{% url 'notifications' %}" class="icon-btn" aria-label="Notifications">
+                <i class="bi bi-bell"></i>
+                {% if unread_notifications_count > 0 %}
+                    <span class="notification-dot">
+                        {{ unread_notifications_count }}
+                    </span>
+                {% endif %}
+            </a>
+
+                        
+            <!-- Messages -->
+            <a href="{% url 'chat_home' %}" class="icon-btn message-icon-btn" aria-label="Messages">
+                <i class="bi bi-chat-dots"></i>
+
+                {% if unread_messages_count > 0 %}
+                    <span class="message-notification-badge">
+                        {{ unread_messages_count }}
+                    </span>
+                {% endif %}
+            </a>
+
+
+            <!-- User Avatar -->
+            <div class="user-avatar">C</div>
+
+        </div>
+    </header>
+
+
+    <!-- Main Application Layout -->
+    <div class="app-layout">
+
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">C</div>
+                <div>
+                    <h4>Welcome to Connectly</h4>
+                    <p>Your social space</p>
+                </div>
+            </div>
+
+            <p class="sidebar-heading">MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <!-- Home -->
+                <a href="{% url 'home' %}" class="nav-item active">
+                    <i class="bi bi-house-door"></i>
+                    <span>Home</span>
+                </a>
+
+                <!-- Friends -->
+                <a href="{% url 'friends_list' %}" class="nav-item">
+                    <i class="bi bi-people"></i>
+                    <span>Friends</span>
+                </a>
+
+                <a href="{% url 'chat_home' %}" class="nav-item">
+                    <i class="bi bi-chat-left-text"></i>
+                    <span>Messages</span>
+
+                </a>
+
+                <!-- Notifications -->
+                <a href="{% url 'notifications' %}" class="nav-item">
+                    <i class="bi bi-bell"></i>
+                    <span>Notifications</span>
+                </a>
+
+                <!-- My Profile -->
+                <a href="{% url 'profile' %}" class="nav-item">
+                    <i class="bi bi-person-circle"></i>
+                    <span>My Profile</span>
+                </a>
+                
+                <a href="{% url 'saved_posts' %}" class="nav-item">
+                    <i class="bi bi-bookmark"></i>
+                    <span>Saved Posts</span>
+                </a>
+                
+            </nav>
+
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <i class="bi bi-stars"></i>
+                    <h4>Stay Connected!</h4>
+                    <p>Share your moments and discover new perspectives.</p>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+
+            <div class="right-card">
+                <h3>Connectly</h3>
+                <p>Discover people, share stories and build meaningful connections.</p>
+            </div>
+
+            <div class="right-card">
+                <h3>Quick Links</h3>
+                <a href="#">About Connectly</a>
+                <a href="#">Privacy & Safety</a>
+                <a href="#">Community Guidelines</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 Connectly. All rights reserved.
+            </p>
+
+        </aside>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

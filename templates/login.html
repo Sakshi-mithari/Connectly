@@ -1,0 +1,131 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Connectly</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+
+        <div class="logo">Connectly.</div>
+
+        <h1>Welcome back to your world.</h1>
+
+        <div class="illustration">
+
+            <svg viewBox="0 0 400 320" width="100%"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <circle cx="200" cy="155" r="110" fill="#d9ebff"/>
+
+                <!-- Laptop -->
+                <rect x="110" y="125" width="180" height="115"
+                      rx="12" fill="#ffffff"/>
+                <rect x="120" y="135" width="160" height="90"
+                      rx="5" fill="#eaf3ff"/>
+
+                <!-- Login screen -->
+                <circle cx="200" cy="165" r="17" fill="#3478ed"/>
+                <path d="M175 205 Q200 175 225 205"
+                      fill="#3478ed"/>
+
+                <rect x="155" y="215" width="90" height="6"
+                      rx="3" fill="#b9cef0"/>
+
+                <!-- Laptop base -->
+                <path d="M95 240 H305 L325 252 H75 Z"
+                      fill="#8bb7ff"/>
+
+                <!-- Decorative stars -->
+                <path d="M65 100 L72 82 L79 100 L97 107
+                         L79 114 L72 132 L65 114 L47 107 Z"
+                      fill="#4383ed"/>
+
+                <path d="M320 75 L325 63 L330 75 L342 80
+                         L330 85 L325 97 L320 85 L308 80 Z"
+                      fill="#4383ed"/>
+
+                <!-- Chat bubble -->
+                <rect x="270" y="175" width="65" height="42"
+                      rx="10" fill="#ffffff"/>
+                <circle cx="287" cy="196" r="4" fill="#3478ed"/>
+                <circle cx="302" cy="196" r="4" fill="#3478ed"/>
+                <circle cx="317" cy="196" r="4" fill="#3478ed"/>
+
+            </svg>
+
+        </div>
+
+        <p>
+            Your friends, your stories, your memories.
+            Everything you love is just one login away.
+        </p>
+
+    </div>
+
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Sign in to continue your Connectly journey.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="auth-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="auth-form">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Sign In →
+            </button>
+
+        </form>
+
+        <div class="auth-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

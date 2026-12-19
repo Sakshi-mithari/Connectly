@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add Story | Connectly{% endblock %}
+
+{% block content %}
+<div class="add-story-page">
+    <div class="add-story-card">
+        <h2>Add to your story</h2>
+        <p>Share a moment with your friends. Your story disappears after 24 hours.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label for="story-media">Choose a photo</label>
+            <input
+                type="file"
+                name="media"
+                id="story-media"
+                accept="image/*"
+                required
+            >
+
+            <button type="submit" class="add-story-submit">
+                Share Story
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

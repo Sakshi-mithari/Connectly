@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications | Connectly{% endblock %}
+
+{% block content %}
+
+<div class="notifications-page">
+
+    <div class="notifications-heading">
+        <h1>Notifications 🔔</h1>
+        <p>Stay updated with your connections.</p>
+    </div>
+
+    <div class="notifications-list">
+
+        {% for notification in notifications %}
+
+            <div class="notification-card">
+
+                <div class="notification-avatar">
+                    {{ notification.sender.username|first|upper }}
+                </div>
+
+                <div class="notification-content">
+                    <p>
+                        <strong>{{ notification.sender.username }}</strong>
+                        {{ notification.message }}
+                    </p>
+
+                    <small>{{ notification.created_at|timesince }} ago</small>
+                </div>
+
+                <a href="{% url 'user_profile' notification.sender.id %}">
+                    View Profile
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-notifications">
+                <h3>You're all caught up! ✨</h3>
+                <p>You don't have any notifications yet.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

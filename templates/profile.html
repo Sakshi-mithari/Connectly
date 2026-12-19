@@ -1,0 +1,193 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Connectly{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+    <!-- Profile Cover -->
+    <div class="profile-cover">
+        <div class="profile-cover-content">
+            <span>CONNECTLY MEMBER</span>
+            <h1>Your space. Your story.</h1>
+            <p>Connect, share and express yourself.</p>
+        </div>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="profile-main">
+        <form style="display:none;">
+            {% csrf_token %}
+        </form>
+
+        <div class="profile-top">
+
+            <div class="profile-avatar">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="Profile Picture">
+                {% else %}
+                    <span>{{ profile_user.username|first|upper }}</span>
+                {% endif %}
+            </div>
+
+            <div class="profile-actions">
+
+    {% if is_own_profile %}
+        <a href="{% url 'edit_profile' %}" class="edit-profile-btn">
+            Edit Profile
+        </a>
+    {% else %}
+        <button
+            type="button"
+            class="edit-profile-btn follow-btn"
+            id="followBtn"
+            data-url="{% url 'toggle_follow' profile_user.id %}"
+            data-following="{{ is_following|yesno:'true,false' }}"
+        >
+            {% if is_following %}
+                Unfollow
+            {% else %}
+                Follow
+            {% endif %}
+        </button>
+    {% endif %}
+
+</div>
+
+        </div>
+
+        <div class="profile-details">
+
+            <h2>
+                {% if profile.full_name %}
+                    {{ profile.full_name }}
+                {% else %}
+                    {{ profile_user.username }}
+                {% endif %}
+            </h2>
+
+            <p class="profile-username">
+                @{{ profile_user.username }}
+            </p>
+
+            <p class="profile-bio">
+                {% if profile.bio %}
+                    {{ profile.bio }}
+                {% else %}
+                    Welcome to my Connectly profile! 
+                    I'm here to connect and share my journey.
+                {% endif %}
+            </p>
+
+        </div>
+
+        <!-- Profile Statistics -->
+        <div class="profile-stats">
+
+            <div class="profile-stat">
+                <strong>{{ user_posts|length }}</strong>
+                <span>Posts</span>
+            </div>
+
+            <div class="profile-stat">
+                <strong id="followers-count">{{ followers_count }}</strong>
+                <span>Followers</span>
+            </div>
+
+            <div class="profile-stat">
+                <strong>{{ following_count }}</strong>
+                <span>Following</span>
+            </div>
+
+        </div>
+
+        <!-- User Posts -->
+        <div class="profile-posts-section">
+
+            <div class="profile-section-heading">
+                <h2>My Posts</h2>
+                <p>Your thoughts and moments, all in one place.</p>
+            </div>
+
+            {% for post in user_posts %}
+
+                <article class="profile-post-card">
+
+                    <div class="profile-post-header">
+                        <strong>{{ profile_user.username }}</strong>
+                        <small>{{ post.created_at|timesince }} ago</small>
+                    </div>
+
+                    {% if post.content %}
+                        <p>{{ post.content|linebreaksbr }}</p>
+                    {% endif %}
+
+                    {% if post.image %}
+                        <img
+                            src="{{ post.image.url }}"
+                            alt="Post image"
+                            class="profile-post-image"
+                        >
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-profile-posts">
+                    <h3>No posts yet</h3>
+                    <p>Your posts will appear here when you share something.</p>
+                    <a href="{% url 'home' %}">Go to Home</a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const followBtn = document.getElementById('followBtn');
+
+    if (!followBtn) return;
+
+    followBtn.addEventListener('click', async function () {
+
+        const csrfToken = document.querySelector(
+            '[name=csrfmiddlewaretoken]'
+        );
+
+        const response = await fetch(followBtn.dataset.url, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrfToken ? csrfToken.value : '',
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            followBtn.textContent = data.is_following
+                ? 'Unfollow'
+                : 'Follow';
+
+            document.getElementById('followers-count').textContent =
+                data.followers_count;
+
+            followBtn.dataset.following = data.is_following;
+        } else {
+            alert(data.message || 'Something went wrong.');
+        }
+    });
+
+});
+</script>
+
+{% endblock %}
